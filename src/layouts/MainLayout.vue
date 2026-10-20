@@ -3,7 +3,7 @@
    <div class="flex-container">
    <q-layout view="lHh Lpr lFf" class="bg-primary">
        <q-img
-       src= "treelan.png"
+       src= "n1.png"
        class="bg absolute"
      />
      <q-page-container>

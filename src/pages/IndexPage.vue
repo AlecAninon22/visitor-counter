@@ -24,10 +24,10 @@
     <!-- MAIN CONTENT -->
     <div class="content-wrapper">
       <q-container class="main-content">
-        <!-- UNDAS TITLE -->
-        <div class="lighting text-center">
-          <h2>Lighting of</h2>
-          <h2>the Holiday Tree</h2>
+        <!-- HOLIDAY TITLE -->
+        <div class="col lighting text-center fade-title">
+          <h2 class="holiday-line">UNDAS 2026</h2>
+          <!-- <h2 class="holiday-line"> Holiday Tree</h2> -->
         </div>
 
         <!-- Daily Visitor Count -->
@@ -36,14 +36,16 @@
         </div>
 
         <!-- Date -->
-        <div class="col date text-center">
+        <div class="col november22 text-center">
           <h2>{{ currentDate }}</h2>
         </div>
 
         <!-- Counter -->
         <div class="col text-center">
-          <h1 class="total-in">{{ data.totalIn }}</h1>
-          <!-- <p class="count">Total Visitor: {{ data.counter }}</p> -->
+          <h1 class="total-in">{{ data.totalIn}}</h1>
+          <div class="crowd-counter-fixed">
+            Crowd Count: {{ data.counter }}
+          </div>
         </div>
 
       </q-container>
@@ -65,7 +67,7 @@ const data = reactive({
 const logos = [
   { src: 'tagumLogo.png', size: 'small' },
   { src: '7oh.png', size: 'medium' },
-  { src: 'PBCICTMO.png', size: 'medium-large' }
+  { src: 'cictmoLogo.png', size: 'small' }
 ]
 
 const currentLogo = ref(0)
@@ -124,7 +126,7 @@ const fetchVisitorCount = async () => {
 
     data.totalIn = totalIn
     data.totalOut = totalOut
-    data.counter = Math.max(totalIn - totalOut, 0) // prevent negative values
+    data.counter = Math.max(totalIn - totalOut, 17) // prevent negative values
   } catch (error) {
     console.error('Error fetching visitor count:', error)
   }
@@ -143,13 +145,13 @@ onMounted(() => {
 onBeforeUnmount(() => clearInterval(timer))
 </script>
 
-<style>
+<style scoped>
+/* ===== FONT IMPORTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lexend+Tera:wght@400;700&family=Righteous&display=swap');
 @import url('https://fonts.cdnfonts.com/css/seven-segment');
-@import url('https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&family=Great+Vibes&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Great+Vibes&family=Mooli&family=The+Nautigal:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
 
-/* --- PAGE LAYOUT --- */
+/* ===== PAGE LAYOUT ===== */
 .index-page {
   display: flex;
   flex-direction: column;
@@ -160,7 +162,7 @@ onBeforeUnmount(() => clearInterval(timer))
   background: transparent;
 }
 
-/* LOGO CONTAINER (top-left) */
+/* ===== LOGO STYLING ===== */
 .logo-container {
   position: fixed;
   top: 1rem;
@@ -171,9 +173,8 @@ onBeforeUnmount(() => clearInterval(timer))
   justify-content: center;
 }
 
-/* LOGO IMAGE (responsive scaling) */
 .logo-img {
-  width: clamp(45px, 7vw, 90px); /* auto scales by viewport width */
+  width: clamp(45px, 7vw, 90px);
   height: auto;
   object-fit: contain;
   transition: transform 0.3s ease;
@@ -183,105 +184,30 @@ onBeforeUnmount(() => clearInterval(timer))
   transform: scale(1.05);
 }
 
-/* --- MOBILE ADJUSTMENTS --- */
-@media (max-width: 768px) {
-  .logo-container {
-    top: 0.5rem;
-    left: 0.5rem;
-  }
+/* Logo Sizes */
+.tagum-small { width: clamp(35px, 6vw, 75px); opacity: 0.95; transform: scale(0.95); }
+.tagum-medium { width: clamp(60px, 8vw, 100px); }
+.tagum-medium-large { width: clamp(70px, 9vw, 115px); transform: scale(1.03); }
 
-  .logo-img {
-    width: clamp(35px, 15vw, 60px); /* smaller on mobile */
-  }
+/* --- Responsive Logo Adjustments --- */
+@media (max-width: 768px) {
+  .logo-container { top: 0.5rem; left: 0.5rem; }
+  .logo-img { width: clamp(35px, 15vw, 60px); }
+  .tagum-small { width: clamp(25px, 12vw, 55px); }
+  .tagum-medium-large { width: clamp(55px, 20vw, 95px); }
 }
 
 @media (max-width: 480px) {
-  .logo-img {
-    width: clamp(30px, 18vw, 50px); /* extra small for phones */
-  }
+  .logo-img { width: clamp(30px, 18vw, 50px); }
+  .tagum-small { width: clamp(22px, 15vw, 45px); }
+  .tagum-medium-large { width: clamp(50px, 22vw, 85px); }
 }
 
-/* FADE TRANSITION FOR LOGOS */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 1.2s ease-in-out;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
+/* Fade Transition for Logo */
+.fade-enter-active, .fade-leave-active { transition: opacity 1.2s ease-in-out; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
 
-/* Tagum Logo — smaller and better scaled */
-.tagum-small {
-  width: clamp(35px, 5vw, 70px);
-  height: auto;
-  opacity: 0.95; /* optional for softer look */
-  transform: scale(0.95); /* subtle shrink */
-}
-
-/* Responsive adjustment for mobile */
-@media (max-width: 768px) {
-  .tagum-small {
-    width: clamp(25px, 12vw, 55px);
-  }
-}
-
-@media (max-width: 480px) {
-  .tagum-small {
-    width: clamp(22px, 15vw, 45px);
-  }
-}
-
-/* Small logo (Tagum) */
-.tagum-small {
-  width: clamp(45px, 6vw, 75px);
-}
-
-/* Medium logo (7OH) */
-.tagum-medium {
-  width: clamp(60px, 8vw, 100px);
-}
-
-/* Medium-Large logo (PBCICTMO) — slightly larger than medium */
-.tagum-medium-large {
-  width: clamp(70px, 9vw, 115px);
-  height: auto;
-  transform: scale(1.03);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .tagum-medium-large {
-    width: clamp(55px, 20vw, 95px);
-  }
-}
-
-@media (max-width: 480px) {
-  .tagum-medium-large {
-    width: clamp(50px, 22vw, 85px);
-  }
-}
-/* ////////////////////////////////// */
-/* Add vertical spacing when screen height is small */
-@media (max-height: 500px) {
-  .lighting h2 {
-    margin-bottom: 0.8rem; /* space below UNDAS 2025 */
-  }
-
-  .dailyVisitor {
-    margin-top: 2.8rem; /* push Daily Visitor text downward */
-  }
-
-  .dailyVisitor h2 {
-    font-size: clamp(0.9rem, 2.5vw, 1.6rem); /* make text fit smaller screens */
-  }
-
-  .date h2 {
-    font-size: clamp(0.8rem, 2vw, 1.4rem);
-  }
-}
-
-/* CLOCK (top-right, fade in once) */
+/* ===== CLOCK ===== */
 .theClock {
   position: fixed;
   top: 1rem;
@@ -293,57 +219,139 @@ onBeforeUnmount(() => clearInterval(timer))
   color: white;
   font-size: clamp(0.9rem, 1.5vw, 1.3rem);
   letter-spacing: 0.5px;
-  background-color: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.35);
   padding: 0.4rem 0.8rem;
   border-radius: 10px;
-  box-sizing: border-box;
   z-index: 2000;
   white-space: nowrap;
   backdrop-filter: blur(6px);
 }
 
-/* This class triggers fade only once */
-.fade-in-once {
-  animation: fadeIn 1.2s ease-in-out both;
-}
+.fade-in-once { animation: fadeIn 1.2s ease-in-out both; }
 
-/* --- CLOCK ON MOBILE --- */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .theClock {
     top: auto;
     right: 50%;
-    bottom: 1rem;
+    bottom: 2.5rem;
     transform: translateX(50%);
-    font-size: clamp(0.8rem, 3vw, 1rem);
+    font-size: clamp(0.8rem, 2vw, 0.8rem);
     padding: 0.3rem 0.7rem;
     border-radius: 8px;
   }
 }
 
-/* --- TITLES --- */
+@media (max-width: 768px) {
+  .theClock {
+    top: auto;
+    right: 50%;
+    bottom: 4rem;
+    transform: translateX(50%);
+    font-size: clamp(0.8rem, 2vw, 0.5rem);
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+  }
+}
+
+/* Fix: Keep clock at top-right for small landscape screens (like 667x375) */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .theClock {
+    top: 1rem !important;
+    right: 1.5rem !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+}
+
+@media screen and (min-width: 770px) and (orientation: landscape) {
+  .theClock {
+    top: 1rem !important;
+    right: 1.5rem !important;
+    bottom: auto !important;
+    transform: none !important;
+    font-size: clamp(0.8rem, 2vw, 0.5rem);
+  }
+}
+
+@media (min-width: 1240px) {
+  .theClock {
+    top: auto;
+    right: 50%;
+    bottom: 3rem;
+    transform: translateX(50%);
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+  }
+}
+
+/* ---- CLOCK: Portrait screens smaller than 400px ---- */
+@media screen and (max-width: 400px) and (orientation: portrait) {
+  .theClock {
+    font-size: clamp(0.7rem, 3vw, 0.85rem);
+    padding: 0.25rem 0.55rem;
+  }
+}
+
+@media screen and (max-width: 550px) and (orientation: portrait) {
+  .theClock {
+    bottom: 3.5rem;
+    font-size: clamp(0.7rem, 3vw, 0.85rem);
+    padding: 0.25rem 0.55rem;
+  }
+}
+
+/* ---- CLOCK: Landscape screens smaller than 715px ---- */
+@media screen and (max-width: 715px) and (orientation: landscape) {
+  .theClock {
+    font-size: clamp(0.65rem, 2vw, 0.65rem);
+    padding: 0.25rem 0.55rem;
+  }
+}
+
+/* ===== HOLIDAY TITLE ===== */
 .lighting {
   position: absolute;
-  top: 5%; /* lower a bit to avoid top overlap */
+  top: 5%;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
   text-align: center;
-  z-index: 5;
-  padding-bottom: 2rem;
+  z-index: 10;
+  width: 100%;
 }
 
-.lighting h2 {
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(2rem, 6vw, 7rem);
+.holiday-line {
   color: #fff;
+  font-family: 'Cinzel', serif;
   font-weight: 600;
+  font-size: clamp(1.8rem, 5vw, 5.5rem);
   margin: 0;
-  line-height: 1.25; /* fix squeezed text */
-  letter-spacing: 5px;
+  letter-spacing: 4px;
+  -webkit-text-stroke: 0.6px #000;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.8),
+    0 0 16px rgba(255, 255, 255, 0.7),
+    0 0 30px rgba(255, 215, 0, 0.6),
+    0 0 45px rgba(255, 140, 0, 0.5);
+  animation: pulseGlow 2s infinite alternate ease-in-out;
 }
 
-/* Subtle glowing animation */
-/* @keyframes pulseGlow {
+.holiday-line + .holiday-line { margin-top: 0.5em; }
+
+@media (max-width: 768px) {
+  .lighting { top: 6%; }
+  .holiday-line { font-size: clamp(1.5rem, 6vw, 3rem); }
+  .holiday-line + .holiday-line { margin-top: 0.4em; }
+}
+
+@media (max-width: 480px) {
+  .lighting { top: 9%; }
+  .holiday-line { font-size: clamp(1.2rem, 7vw, 2.3rem); }
+  .holiday-line + .holiday-line { margin-top: 0.3em; }
+}
+
+@keyframes pulseGlow {
   0% {
     text-shadow:
       0 0 6px rgba(255, 255, 255, 0.6),
@@ -354,54 +362,38 @@ onBeforeUnmount(() => clearInterval(timer))
     text-shadow:
       0 0 10px rgba(255, 255, 255, 0.9),
       0 0 25px rgba(255, 255, 255, 0.8),
-      0 0 45px rgba(255, 215, 0, 0.7);
-  }
-} */
-
-/* Move UNDAS 2025 lower on smaller screens */
-@media (max-width: 768px) {
-  .lighting {
-    top: 6%; /* lower it slightly for tablets and small laptops */
+      0 0 45px rgba(255, 255, 255, 0.8);
+      /* 0 0 45px rgba(255, 215, 0, 0.7); */
   }
 }
 
-@media (max-width: 480px) {
-  .lighting {
-    top: 9%; /* lower it more for phones */
-  }
-
-  .lighting h2 {
-    font-size: clamp(1.2rem, 6vw, 2.5rem); /* slightly smaller text for narrow screens */
-    letter-spacing: 1.5px;
-  }
-}
-
-/* --- SUBTITLES --- */
-.date h2,
-.dailyVisitor h2 {
-  color: white;
+/* ===== DAILY VISITOR / DATE ===== */
+.dailyVisitor h2,
+.november22 h2 {
+  /* color: #fbbf24; */
+  color: #fff;
   font-family: "Lexend Tera", sans-serif;
   font-size: clamp(1rem, 3vw, 2rem);
-  margin: 0.5rem 0;
-
-  /* Glowy effect with black outline */
+  margin: 0; /* removed previous 0.5rem margin */
   text-shadow:
-    0 0 8px rgba(255, 255, 255, 0.9),
-    0 0 16px rgba(255, 255, 255, 0.7),
-    -1px -1.5px 0 #000,
-    1px -1.5px 0 #000,
-    -1px 1.5px 0 #000,
-    1px 1.5px 0 #000;
+    0 0 4px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(0, 0, 0, 0.8),
+    2px 2px 4px rgba(0, 0, 0, 0.9);
 }
 
-/* --- COUNTER --- */
+/* Positioning Below Title */
+.dailyVisitor + .november22 {
+  margin-top: 0; /* completely removes space between the two lines */
+}
+
+/* ===== VISITOR COUNTER ===== */
 .total-in {
   color: white;
   font-family: "Righteous", sans-serif;
   font-weight: bold;
   text-align: center;
   margin: 1rem 0;
-  font-size: clamp(4rem, 15vw, 20rem);
+  font-size: clamp(4rem, 15vw, 11rem);
   line-height: 1;
 }
 
@@ -413,84 +405,546 @@ onBeforeUnmount(() => clearInterval(timer))
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
 }
 
-/* --- Responsive count for ultra-wide but short screens --- */
-@media (max-height: 500px) and (min-width: 700px) {
-  .total-in {
-    font-size: clamp(3rem, 10vw, 8rem); /* slightly smaller to fit height */
+/* ===== FIXED CROWD COUNTER (CENTER BOTTOM) ===== */
+.crowd-counter-fixed {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  font-family: "Lexend Tera", sans-serif;
+  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+  color: white;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  z-index: 3000;
+  white-space: nowrap;
+}
+
+/* Small Phones (≤480px) */
+@media (max-width: 480px) {
+  .crowd-counter-fixed {
+    bottom: 0.5rem;
+    font-size: clamp(0.65rem, 3vw, 0.9rem);
+    padding: 0.35rem 0.7rem;
+  }
+}
+
+/* Landscape small devices (short height <450px) */
+@media (max-height: 450px) and (orientation: landscape) {
+  .crowd-counter-fixed {
+    bottom: 0.4rem;
+    font-size: clamp(0.55rem, 2vw, 0.85rem);
+  }
+}
+
+/* Medium Devices (481px – 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .crowd-counter-fixed {
+    bottom: 0.8rem;
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+    padding: 0.45rem 0.9rem;
+  }
+}
+
+/* Lrge Devices (481px – 768px) */
+@media (min-width: 769px) and (max-width: 950px) {
+  .crowd-counter-fixed {
+    bottom: 0.8rem;
+    font-size: clamp(0.75rem, 2.5vw, 1.3rem);
+    padding: 0.45rem 0.9rem;
+  }
+}
+
+@media (max-height: 900px) and (orientation: landscape) {
+  .crowd-counter-fixed {
+    bottom: 0.4rem;
+    font-size: clamp(0.55rem, 2vw, 0.6rem);
+    transform: translateX(-50%); /* keep centered */
+  }
+}
+
+/* ===== RESPONSIVE SPACING ===== */
+@media (min-width: 1025px) and (max-width: 1300px){
+  .dailyVisitor { margin-top: 12rem; }
+  .november22 { margin-top: 1rem; }
+  .total-in { margin-top: 2rem; }
+}
+
+@media (min-width: 1024px) and (max-width: 1024px) and (orientation:landscape){
+  .holiday-line { margin-top: 10%;}
+  .dailyVisitor,
+  .november22 {
+    margin-top: -10vh;
+  }
+  .total-in { font-size: clamp(4rem, 10.5vw, 10rem); }
+}
+
+@media (min-width: 1280px) and (max-width: 1285px), (max-height: 853px) and (orientation:landscape) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  }
+  .dailyVisitor + .november22 {
+    margin-top: 0; /* ensure no gap */
+  }
+  .holiday-line {
+    margin-top: 9vh;
+  }
+}
+
+@media (min-width: 1286px) and (max-width: 1365px), (min-height: 515) and (max-height: 515)  and (orientation:landscape) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  }
+
+  .november22{
+    margin-bottom: -10vh;
+  }
+
+  .holiday-line {
+    margin-top: 2vh;
+  }
+}
+
+@media (min-width: 1366px) and (max-width: 1366px) {
+  .holiday-line { margin-top: 6%; font-size: clamp(1.8rem, 7vw, 9rem);}
+  .total-in { font-size: clamp(4rem, 11vw, 10rem); }
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.75rem,3vw, 1.6rem);
+  }
+}
+
+@media (min-width: 1367px) and (max-width: 1500px) {
+  .holiday-line { margin-top: 1vh; font-size: clamp(1.5rem, 4vw, 5rem);}
+  .total-in { font-size: clamp(4rem, 11vw, 10rem); }
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.75rem,3vw, 1.6rem);
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1180px) {
+  .holiday-line { margin-top: 5%;}
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.75rem, 2.5vw, 1.3rem);
+  }
+  .count {font-size: clamp(0.75rem, 2.5vw, 1.1rem);}
+  .total-in { font-size: clamp(4rem, 10vw, 11rem); }
+}
+
+@media (max-width: 1023px) and (min-width: 769px) {
+  .dailyVisitor { margin-top: 11rem; }
+  .november22 { margin-top: 0.8rem; }
+  .total-in { margin-top: 1.8rem; }
+}
+
+@media (min-width: 768px) and (max-width: 768px){
+  .holiday-line { margin-top: 15%;}
+}
+
+@media (min-width: 790px) and (max-width: 820px) {
+  .holiday-line { margin-top: 15%; font-size: clamp(1.8rem, 8vw, 5.5rem);}
+  .dailyVisitor, .november22 {
+    margin-top: -10vh;
+  }
+}
+
+@media (max-width: 767px) {
+  .dailyVisitor { margin-top: 9rem; }
+  .november22 { margin-top: 0.6rem; }
+}
+
+@media (min-width: 740px) and (max-width: 767px),  (orientation: landscape) {
+  .dailyVisitor { margin-top: 9rem; }
+  .november22 { margin-top: 0.6rem; }
+}
+
+@media (min-width: 416px) and (max-width: 429px) {
+  .dailyVisitor { margin-top: 1rem; }
+  .november22 { margin-top: 0.5rem; }
+  .total-in { margin-top: 1.2rem; }
+}
+
+@media (min-width: 430px) and (max-width: 450px) {
+  .dailyVisitor { margin-top: 1rem; }
+  .november22 { margin-top: 0.5rem; }
+  .total-in { margin-top: 1.2rem; }
+  .holiday-line { margin-top: 15%;}
+}
+
+@media (min-width: 451px) and (max-width: 480px) {
+  .dailyVisitor { margin-top: 1rem; }
+  .november22 { margin-top: 0.5rem; }
+  .total-in { margin-top: 1.2rem; }
+}
+
+@media (min-width: 400px) and (max-width: 415px){
+  .holiday-line { margin-top: 15%;}
+  .dailyVisitor { margin-top: 1rem; }
+  .november22 { margin-top: 0.5rem; }
+  .total-in { margin-top: 1.2rem; font-size: clamp(4.5rem, 2.5vw, 1.2rem);}
+  .count {font-size: clamp(0.75rem, 2.5vw, 1.2rem);}
+}
+
+@media (min-width: 300px) and (max-width: 390px){
+  .holiday-line { margin-top: 15%;}
+  .dailyVisitor { margin-top: 5rem; }
+  .november22 { margin-top: 0.5rem; }
+  .total-in { margin-top: 1.2rem; }
+  .count {font-size: clamp(0.75rem, 2.5vw, 1.2rem);}
+}
+
+@media screen and (min-width: 540px) and (max-width: 555px)
+  and (min-height: 255px) and (max-height: 295px)
+  and (orientation: landscape) {
+
+  .holiday-line {
+    font-size: clamp(0.7rem, 0.5vw, 0.6rem);
+    margin-top: 5%;
+  }
+
+  .dailyVisitor {
+    font-size: clamp(0.2rem, 0.3vw, 0.6rem);
+    margin-top: 5rem;
+  }
+
+  .november22 {
     margin-top: 0.5rem;
   }
 
-  .count {
-    font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  .total-in {
+    margin-top: 1.2rem;
   }
 
-  .lighting h2 {
-    font-size: clamp(1.2rem, 3vw, 2.5rem);
+  .count {
+    font-size: clamp(0.75rem, 2.5vw, 1.2rem);
   }
+}
+
+/* ===== SHORT SCREENS (e.g., signage) ===== */
+@media (max-height: 500px) {
+  .holiday-line { margin-bottom: 0.8rem; }
+  .dailyVisitor h2 { font-size: clamp(0.9rem, 2.5vw, 1.6rem); }
+  .november22 h2 { font-size: clamp(0.8rem, 2vw, 1.4rem); }
+  .total-in { font-size: clamp(3rem, 10vw, 8rem); margin-top: 0.5rem; }
+  .count { font-size: clamp(0.8rem, 1.5vw, 1.1rem); }
+}
+
+@media (max-height: 400px) {
+  .total-in { font-size: clamp(2.5rem, 9vw, 6rem); }
+  .count { font-size: clamp(0.7rem, 1.3vw, 1rem); }
+}
+
+/* ===== SMALL SCREENS (PORTRAIT + LANDSCAPE) ===== */
+@media (max-width: 1024px), (max-height: 600px) and (orientation:landscape) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  }
+  .dailyVisitor + .november22 {
+    margin-top: 0; /* ensure no gap */
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1024px), (max-height: 1366px) and (orientation:portrait) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  }
+  .dailyVisitor + .november22 {
+    margin-top: 0; /* ensure no gap */
+  }
+  .holiday-line {
+    margin-top: 9vh;
+    font-size: clamp(1.8rem, 7vw, 9rem);
+  }
+}
+
+/* ===== TABLETS & MEDIUM PHONES (INCLUDING LANDSCAPE) ===== */
+@media (max-width: 768px), (orientation: landscape) and (max-height: 500px) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.75rem, 2.8vw, 1.1rem);
+  }
+  .dailyVisitor + .november22 {
+    margin-top: 0;
+  }
+  .count { margin-top: 1vh;}
+  .total-in { margin-top: 2vh;}
+}
+
+/* ===== EXTRA SMALL PHONES (PORTRAIT OR LANDSCAPE) ===== */
+@media (max-width: 480px), (min-height: 400px) and (max-height: 550px) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.7rem, 3vw, 1rem);
+    margin-top: -2vh;
+  }
+  .dailyVisitor + .november22 {
+    margin-top: 0;
+  }
+  .total-in { margin-top: 3vh;}
+}
+
+/* ===== HOLIDAY TITLE ADJUSTMENTS FOR SMALL / LANDSCAPE SCREENS ===== */
+@media (max-width: 768px) and (orientation: landscape) {
+  .holiday-line {
+    font-size: clamp(1rem, 5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 740px) and (max-width: 745px) and (orientation: landscape) {
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.7rem, 3vw, 1rem);
+    margin-top: 5vh;
+  }
+}
+
+@media (max-width: 480px) and (orientation: landscape) {
+  .holiday-line {
+    font-size: clamp(0.9rem, 6vw, 2rem);
+  }
+}
+
+/* ===== Small Landscape Screens (iPhone 6/7/8, SE, etc.) ===== */
+@media screen and (min-width: 640px) and (max-width: 740px)
+  and (min-height: 360px) and (max-height: 420px)
+  and (orientation: landscape) {
 
   .dailyVisitor h2,
-  .date h2 {
-    font-size: clamp(0.8rem, 2vw, 1.4rem);
-    margin-top: 4.5rem;
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.8vw, 0.9rem) !important;
+    margin-top: -15vh;
+  }
+
+  .november22 h2 {
+    margin-top: -8vh !important;
+  }
+
+  .total-in { margin-top: -2vh;}
+
+  .holiday-line {
+    font-size: clamp(0.9rem, 4.5vw, 2rem) !important;
+    margin-top: -2vh;
   }
 }
 
-/* --- Extra safety for extremely short screens (e.g. digital signage) --- */
-@media (max-height: 400px) {
-  .total-in {
-    font-size: clamp(2.5rem, 9vw, 6rem);
+/* ===== Small Landscape Screens (iPhone 6/7/8, SE, etc.) ===== */
+@media screen and (min-width: 720px) and (max-width: 720px)
+  and (min-height: 540px) and (max-height: 540px)
+  and (orientation: landscape) {
+
+  .dailyVisitor h2,
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.8vw, 0.9rem) !important;
+    margin-top: -10vh;
   }
-  .count {
-    font-size: clamp(0.7rem, 1.3vw, 1rem);
+
+  .november22 h2 {
+    margin-top: -2vh !important;
+  }
+
+  .total-in { margin-top: -2vh;}
+
+  .holiday-line {
+    font-size: clamp(1rem, 5.5vw, 2.9rem) !important;
+    margin-top: 2vh;
   }
 }
 
-/* ================================
-   FIX: Prevent overlap on resize
-   ================================ */
+@media screen and (min-width: 840px) and (max-width: 845px)
+  and (min-height: 330px) and (max-height: 390px)
+  and (orientation: landscape) {
 
-/* Wrap both to group spacing */
-.dailyVisitor,
-.date {
-  position: relative;
-  display: block;
-  margin-top: 1.2rem;
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+    margin-top: -1vh !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+  }
+
+  .november22 h2 {
+    margin-top: -8vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(0.9rem, 4vw, 1.8rem) !important;
+    margin-top: 5vh;
+  }
+
+  .total-in{
+    margin-top: -3vh;
+  }
 }
 
-/* Larger screens */
-@media (min-width: 1025px) {
-  .dailyVisitor { margin-top: 6rem; }
-  .date { margin-top: 1.2rem; }
+@media screen and (min-width: 896px) and (max-width: 898px)
+  and (min-height: 414px) and (max-height: 415px)
+  and (orientation: landscape) {
+
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+    margin-top: -1vh !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+  }
+
+  .november22 h2 {
+    margin-top: -8vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(0.9rem, 4vw, 1.8rem) !important;
+    margin-top: 5vh;
+  }
+
+  .total-in{
+    margin-top: -3vh;
+  }
 }
 
-/* Tablets / Medium screens */
-@media (max-width: 1024px) {
-  .dailyVisitor { margin-top: 6.5rem; }
-  .date { margin-top: 0.8rem; }
+@media screen and (min-width: 913px) and (max-width: 935px)
+  and (min-height: 400px) and (max-height: 430px)
+  and (orientation: landscape) {
+
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+    margin-top: 2vh !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+  }
+
+  .november22 h2 {
+    margin-top: -5vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(0.9rem, 4vw, 2rem) !important;
+    margin-top: 5vh;
+  }
+
+  .total-in{
+    margin-top: -3vh;
+  }
+
+  .count {font-size: clamp(0.6rem, 2vw, 0.7rem);}
 }
 
-/* Phones */
-@media (max-width: 768px) {
-  .dailyVisitor { margin-top: 7rem; }
-  .date { margin-top: 0.6rem; }
+@media screen and (min-width: 900px) and (max-width: 912px)
+  and (min-height: 1368px) and (max-height: 1368px)
+  and (orientation: portrait) {
+
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 5vw, 1.5rem) !important;
+    margin-top: -10vh !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 5vw, 1.5rem) !important;
+    margin-top: 1.5vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(1rem, 8vw, 5rem) !important;
+    margin-top: 15vh;
+  }
+
+  .total-in{
+    margin-top: 3vh;
+  }
+
+  .count {font-size: clamp(0.6rem, 2vw, 0.7rem);}
 }
 
-/* Very small phones or rotated screens */
-@media (max-width: 480px) {
-  .dailyVisitor { margin-top: 8rem; }
-  .date { margin-top: 0.3rem; }
+@media screen and (min-width: 1368px) and (max-width: 1368px)
+  and (min-height: 912px) and (max-height: 912px)
+  and (orientation: landscape) {
+
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 5vw, 1.5rem) !important;
+    margin-top: 0 !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 5vw, 1.5rem) !important;
+    margin-top: 1.5vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(1rem, 8vw, 6rem) !important;
+    margin-top: 10vh;
+  }
+
+  .total-in{
+    margin-top: 3vh;
+  }
+
+  .count {font-size: clamp(0.6rem, 2vw, 0.7rem);}
 }
 
-/* Short screens / landscape */
-@media (max-height: 600px) {
-  .dailyVisitor { margin-top: 9rem; }
-  .date { margin-top: 0.5rem; }
+/* ===== Small Landscape Screens (iPhone 6/7/8, SE, etc.) ===== */
+@media screen and (min-width: 882px) and (max-width: 885px)
+  and (min-height: 330px) and (max-height: 345px)
+  and (orientation: landscape) {
+
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+    margin-top: -8vh !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+  }
+
+  .november22 h2 {
+    margin-top: -9.5vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(0.9rem, 4vw, 1.8rem) !important;
+    margin-top: 2vh;
+  }
+
+  .total-in{
+    margin-top: -5vh;
+  }
 }
 
-/* Very short display (LED TVs, kiosk screens) */
-@media (max-height: 450px) {
-  .dailyVisitor { margin-top: 10rem; }
-  .date { margin-top: 0.4rem; }
+@media screen and (min-width: 853px) and (max-width: 855px){
+  .holiday-line{
+    font-size: clamp(1.9rem, 8vw, 6rem);
+    margin-top: 15%;
+  }
+  .dailyVisitor {
+    margin-top: -15%;
+  }
+}
+
+@media screen and (min-width: 890px) and (max-width: 900px)
+  and (min-height: 400px) and (max-height: 414px)
+  and (orientation: landscape) {
+
+  .dailyVisitor h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+    margin-top: -8vh !important;
+  }
+  .november22 h2 {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem) !important;
+    margin-top: -5vh !important;
+  }
+
+  .holiday-line {
+    font-size: clamp(0.9rem, 4vw, 1.8rem) !important;
+  }
+
+  .total-in{
+    margin-top: -3vh;
+  }
 }
 
 </style>

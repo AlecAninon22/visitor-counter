@@ -1,0 +1,45 @@
+MARCH 10, 2026
+PROGRAMMERS
+
+MAIFIP by Alex, Deniel, Clifford
+	- Done
+
+PHARMACY by Neil
+	- Done
+
+MAMS by Jograd
+	- user error 'encoding'
+
+RSP by Deniel, Clifford
+	- report 
+	- expected to be 'Done' on 03-11-26
+PMS by Deniel, Clifford
+	- cascading
+	- planning
+	- consolidation
+	- expected to be presented '03-19-26 Thursday'
+KIOSK by Alex
+	- split pages: CICHA
+	- prioritize engineering to implement this week
+	- other offices 'CICHA under development'
+	- next week
+ENGINEERING by Neil
+	- project monitoring
+	- system partly used
+	- next week
+DOCUMENT TRACKING by Neil
+	- next project after project monitoring
+ERACS by Jograd
+	- Excel export
+	- testing
+	- meeting w/ Gilbert (Thursday, 03-12-26)
+YOUTH by ALEX
+	- system recommendation letter received
+	- to be followed
+CHO by ALEX
+	- conduct separated online testing
+	- after KIOSK development
+MITS by ALEX
+	- Done
+HOUSING by Alex
+	- Done
