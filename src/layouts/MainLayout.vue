@@ -3,7 +3,7 @@
    <div class="flex-container">
    <q-layout view="lHh Lpr lFf" class="bg-primary">
        <q-img
-       src= "n1.png"
+       src= "n3.png"
        class="bg absolute"
      />
      <q-page-container>
